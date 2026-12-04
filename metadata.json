@@ -1,0 +1,6 @@
+{
+  "name": "Fathia Clinic — عيادة د. فتحية العواضي",
+  "description": "عيادة د. فتحية جازم العواضي — استشارية الأمراض الجلدية والتجميل والعلاج بالليزر في صنعاء. Dermatology Consultant & Cosmetic Clinic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

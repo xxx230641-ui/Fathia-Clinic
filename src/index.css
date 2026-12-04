@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --lavender-brand: #8365a3;
+    --lavender-royal: #68498a;
+    --lavender-deep: #271a38;
+    --lavender-soft: #efe7f7;
+    --lavender-mist: #f8f5fc;
+    --champagne-gold: #c6a96c;
+    --ink-primary: #211630;
+    --ink-secondary: #524564;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8fc;
+    color: var(--ink-primary);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #faf8fc;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang='en'] body {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-editorial {
+  font-family: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+}
+
+html[lang='en'] .font-editorial {
+  font-family: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+}
+
+.font-editorial-en {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Rich layered lavender artistic surfaces (never flat solid white/color) */
+.surface-pearl-lavender {
+  background-color: #faf7fd;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 12% 18%, rgba(131, 101, 163, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 50% at 88% 82%, rgba(198, 169, 108, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 75% 15%, rgba(167, 139, 200, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, #fcfafe 0%, #f5effb 50%, #faf7fd 100%);
+}
+
+.surface-soft-silk {
+  background-color: #f4eef9;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(131, 101, 163, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(104, 73, 138, 0.11) 0%, transparent 58%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, transparent 72%),
+    linear-gradient(135deg, #f9f6fd 0%, #efe6f7 55%, #f7f3fb 100%);
+}
+
+.surface-royal-velvet {
+  background-color: #2b1d3d;
+  background-image:
+    radial-gradient(ellipse 65% 60% at 18% 22%, rgba(154, 121, 191, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 86% 78%, rgba(198, 169, 108, 0.16) 0%, transparent 65%),
+    radial-gradient(circle at 55% 45%, rgba(131, 101, 163, 0.22) 0%, transparent 70%),
+    linear-gradient(160deg, #241734 0%, #372450 52%, #291b3b 100%);
+}
+
+.surface-brand-plum {
+  background-color: #8365a3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 82% 85%, rgba(43, 29, 61, 0.35) 0%, transparent 58%),
+    linear-gradient(145deg, #8e70ad 0%, #7c5d9c 55%, #654784 100%);
+}
+
+.glass-lavender {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(131, 101, 163, 0.18);
+}
+
+.glass-royal {
+  background: rgba(43, 29, 61, 0.54);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Subtle petal floating keyframes using transform only */
+@keyframes floatPetalSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes floatPetalReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-7deg);
+  }
+}
+
+.animate-petal-slow {
+  animation: floatPetalSlow 11s ease-in-out infinite;
+}
+
+.animate-petal-reverse {
+  animation: floatPetalReverse 13s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal-slow,
+  .animate-petal-reverse {
+    animation: none !important;
+  }
+}
